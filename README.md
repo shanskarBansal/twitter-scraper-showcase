@@ -174,36 +174,23 @@
 
 ## 🏗️ Architecture
 
-```
-┌─────────────────────────────────────────────────┐
-│                  Apify Platform                  │
-│  ┌───────────────────────────────────────────┐  │
-│  │           Twitter Scraper Actor            │  │
-│  │                                           │  │
-│  │  ┌─────────┐  ┌──────────┐  ┌─────────┐  │  │
-│  │  │  Input   │→ │Playwright│→ │ Extract │  │  │
-│  │  │ Parser   │  │ Crawler  │  │  Data   │  │  │
-│  │  └─────────┘  └──────────┘  └─────────┘  │  │
-│  │       │            │             │        │  │
-│  │       ▼            ▼             ▼        │  │
-│  │  ┌─────────┐  ┌──────────┐  ┌─────────┐  │  │
-│  │  │  Date   │  │  Auto    │  │  Date   │  │  │
-│  │  │ Filter  │  │ Scroll   │  │ Filter  │  │  │
-│  │  │ Config  │  │ Engine   │  │ Apply   │  │  │
-│  │  └─────────┘  └──────────┘  └─────────┘  │  │
-│  │                     │                     │  │
-│  │                     ▼                     │  │
-│  │            ┌────────────────┐             │  │
-│  │            │  Apify Dataset │             │  │
-│  │            │  (JSON Output) │             │  │
-│  │            └────────────────┘             │  │
-│  └───────────────────────────────────────────┘  │
-│                                                 │
-│  ┌──────────┐  ┌───────────┐  ┌─────────────┐  │
-│  │  Proxy   │  │  Docker   │  │  Chromium   │  │
-│  │  Pool    │  │ Container │  │  Browser    │  │
-│  └──────────┘  └───────────┘  └─────────────┘  │
-└─────────────────────────────────────────────────┘
+```mermaid
+flowchart TB
+    subgraph APIFY["☁️ Apify Platform"]
+        subgraph ACTOR["🐦 Twitter Scraper Actor"]
+            IP["📥 Input Parser"] --> PC["🎭 Playwright Crawler"] --> ED["📤 Extract Data"]
+            IP --> DF["📅 Date Filter Config"]
+            PC --> AS["🔄 Auto Scroll Engine"]
+            ED --> DA["🗂️ Date Filter Apply"]
+            AS --> DS["💾 Apify Dataset\n(JSON Output)"]
+            DA --> DS
+        end
+        PP["🌐 Proxy Pool"]
+        DC["🐳 Docker Container"]
+        CB["🌍 Chromium Browser"]
+    end
+
+    PP & DC & CB -.-> ACTOR
 ```
 
 ---
